@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { ownGrowth, compactHistory, selectRepos, csvCell, classify } from '../core.mjs';
+import { ownGrowth, compactHistory, selectRepos, csvCell, classify, exactRepoName } from '../core.mjs';
 test('growth requires a real baseline near the complete window boundary',()=>{
   const now='2026-12-27T12:00:00.000Z';
   assert.equal(ownGrowth([{t:now,s:120}],now,'daily'),null);
@@ -26,3 +26,10 @@ test('ranking distinguishes missing growth from zero and sorts negative changes 
 });
 test('CSV formula and quote handling',()=>{assert.equal(csvCell('=IMPORTXML("x")'),'"\'=IMPORTXML(""x"")"');assert.equal(csvCell('a,b'),'"a,b"');});
 test('classification uses topics rather than fabricated metadata',()=>{assert.equal(classify({topics:['llm','mcp']}),'ai');assert.equal(classify({topics:['database']}),'data');assert.equal(classify({topics:[]}),'other');});
+test('repository names and GitHub links resolve exactly without confusing keyword searches',()=>{
+  assert.equal(exactRepoName('facebook/react'),'facebook/react');
+  assert.equal(exactRepoName('repo:facebook/react'),'facebook/react');
+  assert.equal(exactRepoName('https://github.com/facebook/react/'),'facebook/react');
+  assert.equal(exactRepoName('react stars:>1000'),null);
+  assert.equal(exactRepoName('https://evil.test/facebook/react'),null);
+});

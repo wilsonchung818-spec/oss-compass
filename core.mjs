@@ -34,3 +34,7 @@ export function selectRepos(repos, { period = 'daily', category = 'all', languag
   return repos.filter(r => (category === 'all' || r.group === category) && (!language || r.language === language) && (!q || `${r.name} ${r.description} ${(r.topics || []).join(' ')}`.toLowerCase().includes(q)) && (!saved || saved.has(r.name)) && (!onlyNew || (r.createdAt && now - +new Date(r.createdAt) <= 30*86400000)) && (period === 'total' || r.growth?.[period]?.value != null)).sort((a,b) => (period === 'total' ? b.stars - a.stars : b.growth[period].value - a.growth[period].value) || b.stars - a.stars);
 }
 export function csvCell(v) { const s = String(v ?? ''); return '"' + (/^[=+@\-\t\r]/.test(s) ? "'" : '') + s.replaceAll('"', '""') + '"'; }
+export function exactRepoName(input) {
+  const name = input.trim().replace(/^repo:/i,'').replace(/^https:\/\/github\.com\//i,'').replace(/\/$/,'');
+  return /^[\w.-]+\/[\w.-]+$/.test(name) ? name : null;
+}
