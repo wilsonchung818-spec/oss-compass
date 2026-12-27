@@ -31,7 +31,7 @@ export function compactHistory(points, now) {
 }
 export function selectRepos(repos, { period = 'daily', category = 'all', language = '', query = '', saved = null, onlyNew = false, now = Date.now() } = {}) {
   const q = query.toLowerCase();
-  return repos.filter(r => (category === 'all' || r.group === category) && (!language || r.language === language) && (!q || `${r.name} ${r.description} ${(r.topics || []).join(' ')}`.toLowerCase().includes(q)) && (!saved || saved.has(r.name)) && (!onlyNew || (r.createdAt && now - +new Date(r.createdAt) <= 30*86400000)) && (period === 'total' || r.growth?.[period]?.value != null)).sort((a,b) => (period === 'total' ? b.stars - a.stars : b.growth[period].value - a.growth[period].value) || b.stars - a.stars);
+  return repos.filter(r => (category === 'all' || r.group === category) && (!language || r.language === language) && (!q || `${r.name} ${r.description} ${r.introduction || ''} ${r.useCases || ''} ${(r.topics || []).join(' ')}`.toLowerCase().includes(q)) && (!saved || saved.has(r.name)) && (!onlyNew || (r.createdAt && now - +new Date(r.createdAt) <= 30*86400000)) && (period === 'total' || r.growth?.[period]?.value != null)).sort((a,b) => (period === 'total' ? b.stars - a.stars : b.growth[period].value - a.growth[period].value) || b.stars - a.stars);
 }
 export function csvCell(v) { const s = String(v ?? ''); return '"' + (/^[=+@\-\t\r]/.test(s) ? "'" : '') + s.replaceAll('"', '""') + '"'; }
 export function exactRepoName(input) {

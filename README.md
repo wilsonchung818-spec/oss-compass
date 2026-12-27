@@ -1,5 +1,29 @@
 # OSS Compass · 开源风向标
 
+## Streamlit 版（推荐电脑与手机使用）
+
+入口：`streamlit_app.py`。固定依赖：`requirements.txt`；Python 3.12，主题配置在 `.streamlit/config.toml`。
+
+每个项目新增 `introduction`（精简介绍）、`useCases`（用途场景）和 `explanationSource`（说明来源）。约 180 个项目使用依据原描述编写的针对性中文说明，其余按描述和主题规则归纳；缺少依据的用途明确保留未知。原始 description 保留，便于核对，不把规则推断伪装成项目承诺。
+
+Streamlit 首屏同步读取仓库真实快照，在线检查在服务端后台线程运行，不阻塞页面。主源 raw.githubusercontent.com，备用为 GitHub Contents API；超时、坏数据、失败都保留上次有效快照。每 60 秒刷新显示，网络检查间隔至少 5 分钟。没有数据时给出错误与重试入口。
+
+列表视图完整显示两段介绍，手机可自然换行；电脑可切到表格。筛选与 CSV 导出覆盖两段中文说明。收藏保存在当前会话并编码在 `saved` 查询参数中，可复制链接跨设备使用；即时 GitHub 查询仍展示公开原描述，不虚构尚未整理的中文用途。
+
+本地启动：
+
+```sh
+python -m pip install -r requirements.txt
+python -m streamlit run streamlit_app.py
+python -m unittest discover -s tests -p 'test_*.py'
+```
+
+Streamlit Community Cloud 部署：登录 `https://share.streamlit.io/` → Create app → Deploy a public app from GitHub → 仓库 `wilsonchung818-spec/oss-compass` → 分支 `main` → 主文件 `streamlit_app.py` → Python 3.12 → Deploy。应用无需填 Secrets。首次登录或新的 GitHub OAuth 授权可能需要账号所有者完成。
+
+旧 Pages 版也已增加可靠性修复：构建时预渲染前 20 项真实榜单并内嵌完整快照，JS 和依赖采用同一内容哈希命名，避免缓存混用；动态脚本加载失败时保留真实列表并显示错误。不能仅用 HTTP 200 或数据文件存在来判断浏览器交互正常。
+
+---
+
 中文 GitHub 开源项目观察看板，独立仓库、独立 GitHub Pages 部署。
 
 **在线访问：https://wilsonchung818-spec.github.io/oss-compass/**

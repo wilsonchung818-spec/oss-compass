@@ -22,6 +22,11 @@ jobs:
         with:
           node-version: '22'
       - run: npm test
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Verify Python snapshot handling
+        run: python -m unittest discover -s tests -p 'test_*.py'
       - name: Collect real repository data
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

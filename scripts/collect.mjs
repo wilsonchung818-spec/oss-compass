@@ -1,5 +1,6 @@
 import { readFile, writeFile, mkdir } from 'node:fs/promises';
 import { classify, compactHistory, ownGrowth } from '../core.mjs';
+import { enrichDashboard } from '../descriptions.mjs';
 const now = new Date().toISOString(), root = new URL('../data/', import.meta.url);
 await mkdir(root, { recursive: true });
 async function read(name, fallback) { try { return JSON.parse(await readFile(new URL(name, root), 'utf8')); } catch { return fallback; } }
@@ -75,7 +76,7 @@ for (const r of repos.values()) {
   }
 }
 if (![...repos.values()].length || (!successful && !sources.trending?.ok)) throw Error('No fresh data sources; preserving the existing publication');
-const output = { version:1, generatedAt:now, firstCollectedAt:previous.firstCollectedAt || now, sources, periodMeta, warnings, repos:[...repos.values()] };
+const output = enrichDashboard({ version:2, generatedAt:now, firstCollectedAt:previous.firstCollectedAt || now, sources, periodMeta, warnings, repos:[...repos.values()] });
 await writeFile(new URL('history.json',root),JSON.stringify(history));
 await writeFile(new URL('dashboard.json',root),JSON.stringify(output));
 console.log(JSON.stringify({repositories:output.repos.length,githubSearches:successful,warnings}));
