@@ -1,5 +1,13 @@
 # OSS Compass · 开源风向标
 
+## OpenScope 界面更新
+
+Streamlit 界面按提供的参考图调整为 OpenScope：顶部双页导航、青绿色选中态、浅蓝灰背景。行业工具库提供左侧行业导航、场景标签、语言筛选、双列项目卡片与收藏；热度排行榜提供项目头像、两条说明、增长值与逐行行业归类。
+
+归类优先级为「个人修改 > 公开描述业务规则 > 技术类别映射 > 待归类」。个人分类与收藏随 URL 参数保存，可复制链接跨设备使用；管理分类支持 JSON 导出、导入。超过链接保存容量时提示导出。不是共享公共分类库，应用不持有写入 GitHub 的密钥。推荐排序目前采用累计 Star。排行继续使用真实快照，不使用 UI 图中的示例数值，保留年榜部分年份和估算标记。
+
+行业数据逻辑：`industry.py`；界面样式：`openscope.css`；主入口仍为 `streamlit_app.py`，正式 Streamlit 地址保持不变。
+
 ## Streamlit 版（推荐电脑与手机使用）
 
 入口：`streamlit_app.py`。固定依赖：`requirements.txt`；Python 3.12，主题配置在 `.streamlit/config.toml`。
